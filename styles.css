@@ -497,22 +497,23 @@ h1 {
 /* Sections -------------------------------------------------------------- */
 
 .section {
-  margin-top: clamp(3.5rem, 8vw, 5.5rem);
+  --section-gap: clamp(3.5rem, 8vw, 5.5rem);
+  margin-top: var(--section-gap);
   scroll-margin-top: 4.5rem;
 }
 
-h2 {
+h2,
+.script {
   margin-bottom: 1.25rem;
   color: var(--accent-deep);
   font-size: clamp(3.5rem, 7vw, 4.75rem);
   line-height: 0.9;
 }
 
+/* A heading partway down a section gets the same space above it as a new
+   section, so it sits evenly between its neighbours. */
 .script {
-  margin: 2.75rem 0 1.25rem;
-  color: var(--accent-deep);
-  font-size: clamp(2.5rem, 5vw, 3.25rem);
-  line-height: 0.9;
+  margin-top: var(--section-gap);
 }
 
 .prose {
